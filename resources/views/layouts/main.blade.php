@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Edica :: Home</title>
+    <title>Blog</title>
+    <link rel="icon" type="image/x-icon" href="https://avatars.mds.yandex.net/i?id=76cabe143181c70743c27970475cf4fe6c609e36-5232014-images-thumbs&n=13">
     <link rel="stylesheet" href="{{ asset('assets/vendors/flag-icon-css/css/flag-icon.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendors/font-awesome/css/all.min.css') }}">
     <link href="{{ asset('assets/vendors/aos/aos.css') }}" rel="stylesheet">
