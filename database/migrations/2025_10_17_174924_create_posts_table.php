@@ -16,10 +16,12 @@ return new class extends Migration
             $table->string('title');
             $table->text('content');
             $table->unsignedBigInteger('category_id');
+            $table->string('image')->nullable();
             $table->boolean('published')->default(false);
             $table->timestamps();
 
             $table->foreign('category_id')->references('id')->on('categories');
+            $table->softDeletes();
         });
     }
 

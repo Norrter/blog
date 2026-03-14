@@ -25,10 +25,17 @@
             <div class="collapse navbar-collapse" id="edicaMainNav">
                 <ul class="navbar-nav mx-auto mt-2 mt-lg-0">
                     <li class="nav-item active">
-                        <a class="nav-link" href="{{ url('/') }}">Home <span class="sr-only">(current)</span></a>
+                        <form action="{{route('logout')}}" method="post">
+                            @csrf
+                            <input class="nav-link" type="submit" value="Выйти нахуй отсюда наконето">
+                        </form>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
+                        <a href="{{ route('register') }}"
+                           class="inline-block px-6 py-2 bg-blue-600 text-white font-medium rounded hover:bg-blue-700 transition">
+                            Зарегистрироваться
+                        </a>
+
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="blogDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Blog</a>

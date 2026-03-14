@@ -21,12 +21,16 @@
             color: #fff;
             padding: 10px 20px;
             margin: 5px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
         }
         .sidebar .nav-link:hover {
             background-color: #495057;
         }
         .sidebar .nav-link.active {
             background-color: #007bff;
+            color: white !important;
+            font-weight: 600;
         }
         .content-header {
             background-color: #f8f9fa;
@@ -54,26 +58,42 @@
                     <i class="fas fa-cogs"></i> Админка
                 </h4>
 
+                @php
+                    $currentPath = request()->path();
+                    $isAdmin = $currentPath === 'admin';
+                    $isCategory = str_contains($currentPath, 'category');
+                    $isTag = request()->routeIs('admin.tag.*') || str_contains($currentPath, 'tag');
+                    $isPost = request()->routeIs('admin.Post.*') || str_contains($currentPath, 'Post');
+                @endphp
+
                 <ul class="nav flex-column">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#">
+                        <a class="nav-link {{ $isAdmin ? 'active' : '' }}" href="{{ route('admin') }}">
                             <i class="fas fa-tachometer-alt me-2"></i> Главная
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link {{ $isPost ? 'active' : '' }}" href="{{route('admin.Post.index')}}">
                             <i class="fas fa-newspaper me-2"></i> Посты
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link {{ $isCategory ? 'active' : '' }}" href="{{ route('admin.category.index') }}">
                             <i class="fas fa-tags me-2"></i> Категории
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link {{ $isTag ? 'active' : '' }}" href="{{ route('admin.tag.index') }}">
                             <i class="fas fa-hashtag me-2"></i> Теги
                         </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.User.index') ? 'active' : '' }}"
+                           href="{{ route('admin.User.index') }}">
+                            <i class="fas fa-users"></i>
+                            <span>Пользователи</span>
+                        </a>
+                    </li>
                     <li class="nav-item mt-4">
                         <a class="nav-link text-warning" href="{{ url('/') }}">
                             <i class="fas fa-external-link-alt me-2"></i> На сайт
@@ -96,7 +116,10 @@
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Профиль</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i> Выйти</a></li>
+                                <li><form action="{{route('logout')}}" method="post">
+                                        @csrf
+                                        <input  class="dropdown-item text-danger"  type="submit" value="Выйти">
+                                    </form >
                             </ul>
                         </div>
                     </div>
@@ -122,9 +145,10 @@
     </div>
 </div>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 @yield('scripts')
+@stack('scripts')
+
 </body>
 </html>
